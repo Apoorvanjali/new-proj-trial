@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Engineer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <i class="fas fa-robot"></i>
+                <h1>AI Virtual Engineer</h1>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-view="chat">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </button>
+                    <button class="nav-item" data-view="tasks">
+                        <i class="fas fa-tasks"></i>
+                        <span>Tasks</span>
+                    </button>
+                    <button class="nav-item" data-view="memory">
+                        <i class="fas fa-brain"></i>
+                        <span>Memory</span>
+                    </button>
+                    <button class="nav-item" data-view="tools">
+                        <i class="fas fa-wrench"></i>
+                        <span>Tools</span>
+                    </button>
+                    <button class="nav-item" data-view="logs">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Logs</span>
+                    </button>
+                    <button class="nav-item" data-view="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <h3>System Status</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Tasks</span>
+                        <span class="stat-value" id="activeTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Memory Size</span>
+                        <span class="stat-value" id="memorySize">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tools Available</span>
+                        <span class="stat-value" id="toolsCount">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Chat View -->
+                <div class="view-panel active" id="chatView">
+                    <div class="panel-header">
+                        <h2>AI Engineer Chat</h2>
+                        <button class="btn-icon" id="clearChat" title="Clear Chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="welcome-message">
+                                <i class="fas fa-robot"></i>
+                                <h3>Welcome to AI Virtual Engineer</h3>
+                                <p>I can help you with software engineering and DevOps tasks. Ask me anything!</p>
+                                <div class="example-prompts">
+                                    <button class="example-prompt">Analyze deployment errors</button>
+                                    <button class="example-prompt">Check Docker containers</button>
+                                    <button class="example-prompt">Review application logs</button>
+                                    <button class="example-prompt">Git status and commits</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <textarea 
+                                id="chatInput" 
+                                placeholder="Ask me anything about your development tasks..."
+                                rows="1"
+                            ></textarea>
+                            <button class="btn-send" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks View -->
+                <div class="view-panel" id="tasksView">
+                    <div class="panel-header">
+                        <h2>Task Monitor</h2>
+                        <button class="btn-primary" id="newTaskBtn">
+                            <i class="fas fa-plus"></i> New Task
+                        </button>
+                    </div>
+                    
+                    <div class="tasks-container">
+                        <div class="task-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="planning">Planning</button>
+                            <button class="filter-btn" data-filter="executing">Executing</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                            <button class="filter-btn" data-filter="failed">Failed</button>
+                        </div>
+                        
+                        <div class="tasks-list" id="tasksList">
+                            <div class="empty-state">
+                                <i class="fas fa-clipboard-list"></i>
+                                <p>No tasks yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory View -->
+                <div class="view-panel" id="memoryView">
+                    <div class="panel-header">
+                        <h2>Knowledge Base</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="memorySearch" placeholder="Search memories...">
+                        </div>
+                    </div>
+                    
+                    <div class="memory-container">
+                        <div class="memory-tabs">
+                            <button class="tab-btn active" data-tab="recent">Recent</button>
+                            <button class="tab-btn" data-tab="errors">Errors & Fixes</button>
+                            <button class="tab-btn" data-tab="deployments">Deployments</button>
+                            <button class="tab-btn" data-tab="conversations">Conversations</button>
+                        </div>
+                        
+                        <div class="memory-list" id="memoryList">
+                            <div class="empty-state">
+                                <i class="fas fa-brain"></i>
+                                <p>No memories stored yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools View -->
+                <div class="view-panel" id="toolsView">
+                    <div class="panel-header">
+                        <h2>Available Tools</h2>
+                    </div>
+                    
+                    <div class="tools-grid" id="toolsGrid">
+                        <div class="empty-state">
+                            <i class="fas fa-wrench"></i>
+                            <p>Loading tools...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logs View -->
+                <div class="view-panel" id="logsView">
+                    <div class="panel-header">
+                        <h2>System Logs</h2>
+                        <button class="btn-icon" id="refreshLogs" title="Refresh">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="logs-container">
+                        <div class="log-filters">
+                            <button class="filter-btn active" data-level="all">All</button>
+                            <button class="filter-btn" data-level="error">Errors</button>
+                            <button class="filter-btn" data-level="warning">Warnings</button>
+                            <button class="filter-btn" data-level="info">Info</button>
+                        </div>
+                        
+                        <div class="logs-content" id="logsContent">
+                            <div class="log-entry">
+                                <span class="log-time">00:00:00</span>
+                                <span class="log-level info">INFO</span>
+                                <span class="log-message">System initialized</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div class="view-panel" id="analyticsView">
+                    <div class="panel-header">
+                        <h2>Analytics & Insights</h2>
+                    </div>
+                    
+                    <div class="analytics-container">
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h3>Total Tasks</h3>
+                                <div class="analytics-value" id="totalTasksCount">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Success Rate</h3>
+                                <div class="analytics-value" id="successRate">0%</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Active Sessions</h3>
+                                <div class="analytics-value" id="activeSessions">0</div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Avg Task Time</h3>
+                                <div class="analytics-value" id="avgTaskTime">0s</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-chart">
+                            <h3>Task Distribution</h3>
+                            <div id="taskChart" class="chart-placeholder">
+                                Chart will be rendered here
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="modal-close" id="closeTaskModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Task Description</label>
+                    <textarea id="taskDescription" rows="4" placeholder="Describe what you want the AI to do..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelTaskBtn">Cancel</button>
+                <button class="btn-primary" id="createTaskBtn">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

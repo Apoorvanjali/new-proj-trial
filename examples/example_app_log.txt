@@ -1,0 +1,56 @@
+# Example Application Log for Error Analysis
+
+2024-03-09 11:30:01 [INFO] Application starting...
+2024-03-09 11:30:02 [INFO] Loading configuration from config.yaml
+2024-03-09 11:30:03 [INFO] Connecting to database at postgresql://localhost:5432/myapp
+2024-03-09 11:30:05 [ERROR] Database connection failed
+2024-03-09 11:30:05 [ERROR] psycopg2.OperationalError: could not connect to server: Connection refused
+2024-03-09 11:30:05 [ERROR]     Is the server running on host "localhost" (127.0.0.1) and accepting
+2024-03-09 11:30:05 [ERROR]     TCP/IP connections on port 5432?
+2024-03-09 11:30:06 [WARNING] Retrying database connection (attempt 1/3)...
+2024-03-09 11:30:11 [ERROR] Database connection failed again
+2024-03-09 11:30:11 [WARNING] Retrying database connection (attempt 2/3)...
+2024-03-09 11:30:16 [ERROR] Database connection failed again
+2024-03-09 11:30:16 [WARNING] Retrying database connection (attempt 3/3)...
+2024-03-09 11:30:21 [ERROR] Database connection failed after 3 attempts
+2024-03-09 11:30:21 [FATAL] Application startup failed
+2024-03-09 11:30:21 [FATAL] System shutting down due to critical error
+
+---
+
+# AI Agent Analysis
+
+**Error Pattern**: Database Connection Refused
+**Root Cause**: PostgreSQL database service is not running
+
+**Diagnosis**:
+The application tried to connect to PostgreSQL on localhost:5432 but the connection was refused, indicating the database server is not accepting connections.
+
+**Fix Steps**:
+1. Check if PostgreSQL is running:
+   ```bash
+   sudo systemctl status postgresql
+   ```
+
+2. Start PostgreSQL if not running:
+   ```bash
+   sudo systemctl start postgresql
+   ```
+
+3. Verify port 5432 is open:
+   ```bash
+   sudo netstat -tulpn | grep 5432
+   ```
+
+4. Check PostgreSQL logs:
+   ```bash
+   sudo tail -f /var/log/postgresql/postgresql-*.log
+   ```
+
+5. Verify connection parameters in config.yaml
+
+**Prevention**:
+- Set up health checks before application startup
+- Implement proper error handling with exponential backoff
+- Consider using connection pooling
+- Add database service dependency in deployment configuration

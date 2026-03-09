@@ -1,0 +1,48 @@
+# Example CI/CD Pipeline Log for Testing
+
+2024-03-09 10:15:23 [INFO] Starting CI/CD pipeline for deployment
+2024-03-09 10:15:24 [INFO] Checking out code from repository
+2024-03-09 10:15:26 [INFO] Installing dependencies...
+2024-03-09 10:15:45 [INFO] Running tests...
+2024-03-09 10:16:02 [INFO] All tests passed
+2024-03-09 10:16:03 [INFO] Building Docker image...
+2024-03-09 10:16:35 [INFO] Docker image built successfully: myapp:1.2.3
+2024-03-09 10:16:36 [INFO] Pushing image to registry...
+2024-03-09 10:17:12 [INFO] Image pushed successfully
+2024-03-09 10:17:13 [INFO] Deploying to Kubernetes cluster...
+2024-03-09 10:17:15 [ERROR] Deployment failed: Connection refused
+2024-03-09 10:17:15 [ERROR] Could not connect to Kubernetes API server at https://k8s.example.com:6443
+2024-03-09 10:17:15 [ERROR] Error: dial tcp 192.168.1.100:6443: connect: connection refused
+2024-03-09 10:17:16 [ERROR] Deployment rollback initiated
+2024-03-09 10:17:17 [WARNING] Rollback completed, previous version restored
+2024-03-09 10:17:18 [INFO] Pipeline execution failed
+2024-03-09 10:17:18 [INFO] Total duration: 1 minute 55 seconds
+
+---
+
+# Root Cause Analysis (AI Agent Response)
+
+**Error Type**: Connection Refused
+**Severity**: High
+**Service**: Kubernetes API Server
+
+**Analysis**:
+The deployment failed because the Kubernetes API server at https://k8s.example.com:6443 is not accessible.
+
+**Possible Causes**:
+1. Kubernetes API server is down or not running
+2. Network connectivity issue between CI/CD server and K8s cluster
+3. Firewall blocking port 6443
+4. Incorrect kubeconfig or authentication credentials
+5. Cluster networking misconfiguration
+
+**Recommended Fix**:
+1. Verify K8s API server is running: `kubectl cluster-info`
+2. Check network connectivity: `telnet k8s.example.com 6443`
+3. Verify kubeconfig: `kubectl config view`
+4. Check firewall rules on both ends
+5. Verify authentication token/certificates are valid
+
+**Similar Past Issues**:
+- [2024-03-05] Same error resolved by restarting kube-apiserver
+- [2024-02-28] Firewall rule blocking port 6443, fixed by opening port
